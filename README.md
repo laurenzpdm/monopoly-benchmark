@@ -48,8 +48,8 @@ When the engine exposes `observation.canTrade`, the policy may also propose a `T
 Ask the benchmark operator for engine access or a hosted run. After an authorized checkout, run `npm ci` and `npm run build:node` in the engine directory. Return to this toolkit to run a local comparison.
 
 ```sh
-npm run benchmark -- ../monopoly-ki run --candidate my-policy --adapter http --endpoint http://127.0.0.1:31337/decide --call-budget 12000 --panel v2 --profile smoke --seed 12345 --out runs/my-policy-smoke
-npm run benchmark -- ../monopoly-ki run --candidate adler-v2 --panel v2 --profile smoke --seed 12345 --out runs/reference-smoke
+npm run benchmark -- ../monopoly-ki run --candidate my-policy --adapter http --endpoint http://127.0.0.1:31337/decide --call-budget 12000 --panel v2 --reference adler-v2 --profile smoke --seed 12345 --out runs/my-policy-smoke
+npm run benchmark -- ../monopoly-ki run --candidate adler-v2 --panel v2 --reference adler-v2 --profile smoke --seed 12345 --out runs/reference-smoke
 npm run benchmark -- ../monopoly-ki compare --candidate-run runs/my-policy-smoke --reference-run runs/reference-smoke --out runs/comparison
 ```
 
