@@ -1,2 +1,4 @@
 runs/
 .env
+
+.monopoly-data/
