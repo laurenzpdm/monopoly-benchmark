@@ -56,3 +56,15 @@ npm run benchmark -- ../monopoly-ki compare --candidate-run runs/my-policy-smoke
 To use an OpenAI-compatible provider, pass `--adapter openai --endpoint URL --model MODEL_ID` in the first command. Keep the same engine revision, panel, profile, seed and limits for both sides. A smoke run verifies integration. Use the same frozen evaluation plan and complete paired blocks to draw performance conclusions. The report's ranking applies to its panel and reference.
 
 This repository contains the protocol toolkit and delegate for the private engine. For an official result, arrange a run with the benchmark operator. Provider URLs and credentials belong in your local configuration.
+
+## Start a cloud benchmark from Windows or Devin
+
+Use GitHub CLI with the repository owner's authorized automation identity, or send the owner your registered policy ID and version so they can start it. The model endpoint runs wherever you host it. The private engine runs on GitHub Actions. A Windows terminal and a cloud agent can start a run with the same commands.
+
+```sh
+npm run cloud -- adler-v3 registered smoke --dry-run
+npm run cloud -- your-registered-policy v1 smoke
+gh run list --repo laurenzpdm/monopoly-ki --workflow benchmark-cloud.yml --limit 5
+```
+
+The first command verifies the cloud runner with the installed engine policy. The second runs a registered HTTPS policy and requests publication. Ask the owner to register the exact public endpoint first. Pass the registered ID and use the version label to identify the deployed policy. The owner controls the private GitHub job and supplies the dashboard configuration separately. If the publication step fails, the owner can rerun the failed jobs during the seven-day aggregate retention window.

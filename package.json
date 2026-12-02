@@ -8,6 +8,7 @@
     "test": "node --test",
     "example": "node example-policy.mjs",
     "probe": "node probe.mjs",
-    "benchmark": "node benchmark.mjs"
+    "benchmark": "node benchmark.mjs",
+    "cloud": "node cloud.mjs"
   }
 }
