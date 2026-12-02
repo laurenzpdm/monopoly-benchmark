@@ -1,0 +1,13 @@
+{
+  "name": "monopoly-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "example": "node example-policy.mjs",
+    "probe": "node probe.mjs",
+    "benchmark": "node benchmark.mjs"
+  }
+}
